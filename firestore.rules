@@ -1,1 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function myDoc() {
+      return get(/databases/$(database)/documents/barbers/$(request.auth.uid));
+    }
+    function isActiveStaff() {
+      return signedIn() && myDoc().data.active == true;
+    }
+    function isMaster() {
+      return isActiveStaff() && myDoc().data.role == "master";
+    }
 
+    match /services/{id} {
+      allow read: if true;
+      allow create, update, delete: if isMaster();
+    }
+
+    match /barbers/{id} {
+      allow read: if true;
+      allow create, delete: if isMaster();
+      allow update: if isMaster()
+        || (isActiveStaff() && request.auth.uid == id
+            && request.resource.data.role == resource.data.role);
+    }
+
+    match /appointments/{id} {
+      allow create: if true;
+      allow read: if isMaster()
+        || (isActiveStaff() && resource.data.barberId == request.auth.uid);
+      allow update, delete: if isMaster()
+        || (isActiveStaff() && resource.data.barberId == request.auth.uid);
+    }
+  }
+}
