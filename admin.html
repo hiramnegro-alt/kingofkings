@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King of Kings | Panel Admin y Barberos</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <section id="login-view">
+    <h1>King of Kings — Acceso Equipo</h1>
+    <form id="login-form">
+      <input id="admin-email" type="email" placeholder="Correo o usuario de acceso" required />
+      <input id="admin-password" type="password" placeholder="Contraseña" required />
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="login-error"></p>
+  </section>
+
+  <main id="panel-view" hidden>
+    <header>
+      <div>
+        <strong id="user-badge"></strong>
+        <span id="role-badge"></span>
+      </div>
+      <button id="logout-btn" type="button">Cerrar sesión</button>
+    </header>
+
+    <section id="schedule-section">
+      <h2>Mis bloques de horario</h2>
+      <p>Ejemplo: 09:00–10:00 y pausa hasta 15:00–18:00</p>
+      <div id="blocks-list"></div>
+      <button id="save-blocks-btn" type="button">Guardar horario</button>
+    </section>
+
+    <section id="appointments-section">
+      <h2>Citas asignadas</h2>
+      <div id="admin-appointments"></div>
+    </section>
+
+    <!-- Solo visible y permitido si role === "master" (Charly) -->
+    <section id="master-section" hidden>
+      <h2>Gestión Master (Charly)</h2>
+      <div id="services-manager"></div>
+      <div id="barbers-manager"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
