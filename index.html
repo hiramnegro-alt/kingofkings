@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>King of Kings | Agenda tu cita</title>
+  <link rel="stylesheet" href="css/client.css" />
+</head>
+<body>
+  <header>
+    <h1>KING OF KINGS</h1>
+    <a href="admin.html">Acceso Barberos / Admin</a>
+  </header>
+
+  <main id="client-app">
+    <section>
+      <h2>1. Tus datos</h2>
+      <input id="client-name" type="text" placeholder="Tu nombre" required />
+      <input id="client-phone" type="tel" placeholder="Tu WhatsApp (ej. 526561234567)" required />
+    </section>
+
+    <section>
+      <h2>2. Barbero, corte y fecha</h2>
+      <select id="barber-select"></select>
+      <select id="service-select"></select>
+      <input id="date-input" type="date" />
+    </section>
+
+    <section>
+      <h2>3. Horarios disponibles</h2>
+      <div id="slots-container"></div>
+    </section>
+
+    <section id="booking-summary"></section>
+  </main>
+
+  <script type="module" src="js/client.js"></script>
+</body>
+</html>
