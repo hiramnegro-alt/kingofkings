@@ -4,48 +4,127 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>King of Kings | Panel Admin y Barberos</title>
-  <link rel="stylesheet" href="css/admin.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #111;
+      color: #f5f5f5;
+    }
+    .card {
+      background: #1c1c1c;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #2e2e2e;
+    }
+    input, select, button {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #262626;
+      color: #fff;
+      margin: 4px 0;
+    }
+    button {
+      background: #e5b84b;
+      color: #111;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+    .block-row, .appt-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #2c2c2c;
+    }
+    .wa-btn {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #1fa855;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-  <section id="login-view">
+  <section id="login-view" class="card">
     <h1>King of Kings — Acceso Equipo</h1>
     <form id="login-form">
-      <input id="admin-email" type="email" placeholder="Correo o usuario de acceso" required />
-      <input id="admin-password" type="password" placeholder="Contraseña" required />
-      <button type="submit">Entrar</button>
+      <div><input id="login-email" type="email" placeholder="Correo" required /></div>
+      <div><input id="login-password" type="password" placeholder="Contraseña" required /></div>
+      <button type="submit">Iniciar sesión</button>
     </form>
-    <p id="login-error"></p>
+    <p id="login-msg"></p>
   </section>
 
   <main id="panel-view" hidden>
-    <header>
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
       <div>
-        <strong id="user-badge"></strong>
-        <span id="role-badge"></span>
+        <strong id="user-name"></strong>
+        <span id="user-role"></span>
       </div>
       <button id="logout-btn" type="button">Cerrar sesión</button>
-    </header>
+    </div>
 
-    <section id="schedule-section">
-      <h2>Mis bloques de horario</h2>
-      <p>Ejemplo: 09:00–10:00 y pausa hasta 15:00–18:00</p>
-      <div id="blocks-list"></div>
-      <button id="save-blocks-btn" type="button">Guardar horario</button>
+    <section class="card">
+      <h2>Mis bloques de horario (ej. 09:00 a 10:00 y 15:00 a 18:00)</h2>
+      <label for="day-select">Día de la semana:</label>
+      <select id="day-select">
+        <option value="1">Lunes</option>
+        <option value="2">Martes</option>
+        <option value="3">Miércoles</option>
+        <option value="4">Jueves</option>
+        <option value="5">Viernes</option>
+        <option value="6">Sábado</option>
+        <option value="0">Domingo</option>
+      </select>
+      <div id="blocks-container"></div>
+      <button id="add-block-btn" type="button">+ Agregar bloque</button>
+      <button id="save-schedule-btn" type="button">Guardar horario del día</button>
     </section>
 
-    <section id="appointments-section">
-      <h2>Citas asignadas</h2>
-      <div id="admin-appointments"></div>
+    <section class="card">
+      <h2>Citas</h2>
+      <div id="appointments-list">Cargando citas...</div>
     </section>
 
-    <!-- Solo visible y permitido si role === "master" (Charly) -->
-    <section id="master-section" hidden>
-      <h2>Gestión Master (Charly)</h2>
-      <div id="services-manager"></div>
-      <div id="barbers-manager"></div>
+    <section id="master-panel" class="card" hidden>
+      <h2>Panel Master (Charly) — Menú de cortes</h2>
+      <form id="service-form">
+        <input id="service-name" type="text" placeholder="Nombre del corte" required />
+        <input id="service-price" type="number" placeholder="Precio" required />
+        <input id="service-duration" type="number" placeholder="Minutos (ej. 30)" required />
+        <button type="submit">Agregar corte</button>
+      </form>
+      <div id="services-admin-list"></div>
+
+      <h2 style="margin-top:20px;">Panel Master (Charly) — Barberos / Sub-admins</h2>
+      <form id="barber-form">
+        <input id="barber-uid" type="text" placeholder="User UID de Auth" required />
+        <input id="barber-name" type="text" placeholder="Nombre (ej. Alex)" required />
+        <input id="barber-station" type="text" placeholder="Estación" required />
+        <input id="barber-wa" type="text" placeholder="WhatsApp (ej. 52...)" required />
+        <select id="barber-role">
+          <option value="barber">barber</option>
+          <option value="master">master</option>
+        </select>
+        <button type="submit">Guardar barbero</button>
+      </form>
+      <div id="barbers-admin-list"></div>
     </section>
   </main>
 
-  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="./admin.js"></script>
 </body>
 </html>
