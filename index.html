@@ -4,36 +4,130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>King of Kings | Agenda tu cita</title>
-  <link rel="stylesheet" href="css/client.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 640px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #111;
+      color: #f5f5f5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    header a {
+      color: #e5b84b;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .card {
+      background: #1c1c1c;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #2e2e2e;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #262626;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    button {
+      background: #e5b84b;
+      color: #111;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .slot-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 8px 14px;
+      background: #2b2b2b;
+      color: #fff;
+      border: 1px solid #555;
+    }
+    .slot-btn.active {
+      background: #e5b84b;
+      color: #111;
+      border-color: #e5b84b;
+    }
+    .wa-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #1fa855;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .menu-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #2c2c2c;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
 </head>
 <body>
   <header>
     <h1>KING OF KINGS</h1>
-    <a href="admin.html">Acceso Barberos / Admin</a>
+    <a href="./admin.html">Acceso Barberos / Admin</a>
   </header>
 
-  <main id="client-app">
-    <section>
-      <h2>1. Tus datos</h2>
-      <input id="client-name" type="text" placeholder="Tu nombre" required />
-      <input id="client-phone" type="tel" placeholder="Tu WhatsApp (ej. 526561234567)" required />
-    </section>
+  <div class="card">
+    <h2>Menú de cortes</h2>
+    <div id="menu-list">Cargando menú...</div>
+  </div>
 
-    <section>
-      <h2>2. Barbero, corte y fecha</h2>
-      <select id="barber-select"></select>
-      <select id="service-select"></select>
-      <input id="date-input" type="date" />
-    </section>
+  <form id="booking-form" class="card">
+    <h2>Agendar cita</h2>
 
-    <section>
-      <h2>3. Horarios disponibles</h2>
-      <div id="slots-container"></div>
-    </section>
+    <label for="client-name">Tu nombre</label>
+    <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
 
-    <section id="booking-summary"></section>
-  </main>
+    <label for="client-phone">Tu número de WhatsApp (con código de país)</label>
+    <input id="client-phone" type="tel" placeholder="Ej. 526561234567" required />
 
-  <script type="module" src="js/client.js"></script>
+    <label for="barber-select">Elige tu barbero</label>
+    <select id="barber-select" required></select>
+
+    <label for="service-select">Elige tu corte</label>
+    <select id="service-select" required></select>
+
+    <label for="date-input">Elige el día</label>
+    <input id="date-input" type="date" required />
+
+    <label>Horarios disponibles</label>
+    <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
+    <input id="selected-time" type="hidden" required />
+
+    <button type="submit">Confirmar reserva</button>
+    <div id="booking-result"></div>
+  </form>
+
+  <script type="module" src="./client.js"></script>
 </body>
 </html>
