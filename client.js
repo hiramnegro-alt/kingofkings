@@ -7,6 +7,9 @@ import {
   where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+const openBookingBtn = document.getElementById("open-booking-btn");
+const bookingDrawer = document.getElementById("booking-drawer");
+
 const barberCardsEl = document.getElementById("barber-cards");
 const menuListEl = document.getElementById("menu-list");
 const barberSelect = document.getElementById("barber-select");
@@ -136,7 +139,7 @@ function renderBarberCards() {
 
 function renderServiceCards() {
   if (!services.length) {
-    menuListEl.innerHTML = "<p>Sin cortes disponibles.</p>";
+    menuListEl.innerHTML = "<p>Sin servicios disponibles.</p>";
     return;
   }
 
@@ -296,6 +299,11 @@ async function loadSlots() {
     slotsContainer.appendChild(btn);
   });
 }
+
+openBookingBtn.addEventListener("click", () => {
+  bookingDrawer.classList.add("is-open");
+  bookingDrawer.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 bookingForm.addEventListener("submit", async (e) => {
   e.preventDefault();
