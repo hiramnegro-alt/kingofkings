@@ -1,132 +1,337 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>King of Kings | Agenda tu cita</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 640px;
-      margin: 24px auto;
-      padding: 0 16px;
-      background: #111;
-      color: #f5f5f5;
+* {
+      box-sizing: border-box;
     }
-    header {
+
+    body {
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      margin: 0;
+      padding: 0 0 48px;
+      background:
+        radial-gradient(circle at top center, rgba(229, 184, 75, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 12, 14, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e5b84b, #9c7218);
+      color: #111;
+      font-family: "Cinzel", serif;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .brand-name {
+      font-family: "Cinzel", serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 17px;
+    }
+
+    .admin-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .admin-link:hover {
+      background: rgba(229, 184, 75, 0.12);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, #1b1a20 0%, #121216 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
       margin-bottom: 20px;
     }
-    header a {
-      color: #e5b84b;
-      text-decoration: none;
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(24px, 5vw, 34px);
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--muted);
       font-size: 14px;
     }
-    .card {
-      background: #1c1c1c;
-      padding: 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      border: 1px solid #2e2e2e;
+
+    .barber-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
+
+    .pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-family: "Cinzel", serif;
+      font-size: 19px;
+      margin: 0 0 14px;
+      color: var(--gold);
+    }
+
+    .menu-item {
+      padding: 12px 4px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .menu-item strong {
+      color: var(--gold);
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     label {
       display: block;
-      margin-top: 10px;
-      margin-bottom: 4px;
-      font-size: 14px;
+      margin-top: 12px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dcdadf;
     }
+
+    .form-grid label {
+      margin-top: 4px;
+    }
+
     input, select, button {
       width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #444;
-      background: #262626;
-      color: #fff;
-      box-sizing: border-box;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
     }
-    button {
-      background: #e5b84b;
-      color: #111;
-      font-weight: bold;
-      border: none;
-      cursor: pointer;
-      margin-top: 14px;
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
     }
+
     .slots {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
     }
+
     .slot-btn {
       width: auto;
-      margin-top: 0;
-      padding: 8px 14px;
-      background: #2b2b2b;
-      color: #fff;
-      border: 1px solid #555;
+      padding: 9px 14px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
     }
+
+    .slot-btn:hover {
+      border-color: var(--gold);
+    }
+
     .slot-btn.active {
-      background: #e5b84b;
+      background: var(--gold);
       color: #111;
-      border-color: #e5b84b;
+      border-color: var(--gold);
+      font-weight: 700;
     }
+
+    button[type="submit"] {
+      margin-top: 18px;
+      padding: 13px 16px;
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: var(--gold-hover);
+    }
+
     .wa-link {
       display: inline-block;
       margin-top: 12px;
-      padding: 10px 14px;
-      background: #1fa855;
+      padding: 11px 16px;
+      background: var(--wa);
       color: #fff;
       text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
     }
-    .menu-item {
-      padding: 8px 0;
-      border-bottom: 1px solid #2c2c2c;
-      display: flex;
-      justify-content: space-between;
+
+    .note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>KING OF KINGS</h1>
-    <a href="./admin.html">Acceso Barberos / Admin</a>
-  </header>
-
-  <div class="card">
-    <h2>Menú de cortes</h2>
-    <div id="menu-list">Cargando menú...</div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">KK</div>
+        <span class="brand-name">KING OF KINGS</span>
+      </div>
+      <a class="admin-link" href="./admin.html">Acceso Barberos / Admin</a>
+    </div>
   </div>
 
-  <form id="booking-form" class="card">
-    <h2>Agendar cita</h2>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Barbería • Estilo y Precisión</p>
+      <h1>Reserva tu silla sin filas</h1>
+      <p>Elige tu corte, aparta tu horario disponible y confirma directo por WhatsApp con tu barbero. El pago se realiza directamente en la barbería.</p>
+      <div class="barber-pills">
+        <span class="pill">Charly</span>
+        <span class="pill">Brandon</span>
+        <span class="pill">Pelón</span>
+        <span class="pill">Alex</span>
+      </div>
+    </section>
 
-    <label for="client-name">Tu nombre</label>
-    <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
+    <section class="card">
+      <h2>Servicios y precios</h2>
+      <div id="menu-list">Cargando menú...</div>
+    </section>
 
-    <label for="client-phone">Tu número de WhatsApp (con código de país)</label>
-    <input id="client-phone" type="tel" placeholder="Ej. 526561234567" required />
+    <form id="booking-form" class="card">
+      <h2>Agenda tu cita</h2>
 
-    <label for="barber-select">Elige tu barbero</label>
-    <select id="barber-select" required></select>
+      <div class="form-grid">
+        <div>
+          <label for="client-name">Tu nombre</label>
+          <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
+        </div>
+        <div>
+          <label for="client-phone">Tu WhatsApp (con código de país)</label>
+          <input id="client-phone" type="tel" placeholder="Ej. 526561234567" required />
+        </div>
+      </div>
 
-    <label for="service-select">Elige tu corte</label>
-    <select id="service-select" required></select>
+      <label for="barber-select">Elige tu barbero</label>
+      <select id="barber-select" required></select>
 
-    <label for="date-input">Elige el día</label>
-    <input id="date-input" type="date" required />
+      <div class="form-grid">
+        <div>
+          <label for="service-select">Elige tu corte</label>
+          <select id="service-select" required></select>
+        </div>
+        <div>
+          <label for="date-input">Elige el día</label>
+          <input id="date-input" type="date" required />
+        </div>
+      </div>
 
-    <label>Horarios disponibles</label>
-    <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
-    <input id="selected-time" type="hidden" required />
+      <label>Horarios disponibles</label>
+      <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
+      <input id="selected-time" type="hidden" required />
 
-    <button type="submit">Confirmar reserva</button>
-    <div id="booking-result"></div>
-  </form>
+      <button type="submit">Confirmar reserva</button>
+      <p class="note">Al reservar se generará el enlace de WhatsApp para avisar a tu barbero.</p>
+      <div id="booking-result"></div>
+    </form>
+  </main>
 
   <script type="module" src="./client.js"></script>
 </body>
