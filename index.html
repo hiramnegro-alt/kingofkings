@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #08080a;
-      --panel: #111216;
+      --bg: #070708;
+      --panel: #101115;
       --card: #16181e;
       --card-hover: #1d2028;
-      --border: #262932;
-      --gold: #dca93a;
-      --gold-soft: rgba(220, 169, 58, 0.14);
-      --gold-border: rgba(220, 169, 58, 0.65);
+      --border: #242730;
+      --gold: #e0b03b;
+      --gold-soft: rgba(224, 176, 59, 0.14);
+      --gold-border: rgba(224, 176, 59, 0.72);
       --text: #f5f5f7;
-      --muted: #989ba6;
+      --muted: #9a9da8;
       --green: #1ea653;
       --green-soft: rgba(30, 166, 83, 0.14);
       --pole-red: #c82829;
@@ -38,7 +38,7 @@
       margin: 0;
       padding: 0 0 64px;
       background:
-        radial-gradient(circle at 20% 0%, rgba(220, 169, 58, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 18%, rgba(224, 176, 59, 0.08), transparent 48%),
         var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", Arial, sans-serif;
@@ -46,7 +46,7 @@
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(9, 10, 13, 0.94);
+      background: rgba(8, 9, 11, 0.95);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -73,7 +73,7 @@
       height: 44px;
       border-radius: 10px;
       background: #0d0e11;
-      border: 1px solid rgba(220, 169, 58, 0.35);
+      border: 1px solid rgba(224, 176, 59, 0.35);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -85,8 +85,8 @@
     }
 
     .barber-pole {
-      width: 14px;
-      height: 44px;
+      width: 12px;
+      height: 38px;
       border-radius: 999px;
       border: 2px solid #3a3e4a;
       position: relative;
@@ -95,35 +95,35 @@
       background: repeating-linear-gradient(
         -45deg,
         var(--pole-red) 0px,
-        var(--pole-red) 6px,
-        var(--pole-white) 6px,
-        var(--pole-white) 12px,
-        var(--pole-blue) 12px,
-        var(--pole-blue) 18px,
-        var(--pole-white) 18px,
-        var(--pole-white) 24px
+        var(--pole-red) 5px,
+        var(--pole-white) 5px,
+        var(--pole-white) 10px,
+        var(--pole-blue) 10px,
+        var(--pole-blue) 15px,
+        var(--pole-white) 15px,
+        var(--pole-white) 20px
       );
-      background-size: 34px 34px;
+      background-size: 28px 28px;
       animation: poleScroll 2.4s linear infinite;
     }
 
     @keyframes poleScroll {
       0% { background-position: 0 0; }
-      100% { background-position: 0 34px; }
+      100% { background-position: 0 28px; }
     }
 
     .admin-btn {
       text-decoration: none;
       color: var(--text);
-      background: #1b1c22;
-      border: 1px solid rgba(220, 169, 58, 0.45);
+      background: #17181e;
+      border: 1px solid rgba(224, 176, 59, 0.45);
       font-size: 13px;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
     }
 
     .admin-btn:hover {
@@ -131,107 +131,158 @@
       color: var(--gold);
     }
 
+    /* Portada central estilo rombo dorado */
     .editorial-banner {
       max-width: 1160px;
-      margin: 20px auto 0;
+      margin: 22px auto 0;
       padding: 0 20px;
     }
 
     .banner-box {
       background:
-        linear-gradient(90deg, rgba(8, 8, 10, 0.94) 0%, rgba(17, 18, 22, 0.88) 58%, rgba(220, 169, 58, 0.14) 100%),
-        repeating-linear-gradient(90deg, #131419 0px, #131419 2px, #0d0e12 2px, #0d0e12 18px);
+        radial-gradient(circle at 50% 38%, rgba(224, 176, 59, 0.12), rgba(10, 11, 14, 0.95) 65%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 18px);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
     }
 
-    .banner-main {
-      padding: 40px 24px 44px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .hero-left {
+    .banner-center {
+      padding: 64px 24px 56px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .crest-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 36px;
+    }
+
+    .crest-frame::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border: 1px solid rgba(224, 176, 59, 0.28);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .crest-frame::after {
+      content: "";
+      position: absolute;
+      width: 224px;
+      height: 224px;
+      border: 1px solid rgba(224, 176, 59, 0.14);
+      transform: rotate(45deg);
+      pointer-events: none;
     }
 
     .banner-title {
+      position: relative;
+      z-index: 1;
       font-family: "Bebas Neue", "Cinzel", sans-serif;
-      font-size: clamp(40px, 7vw, 60px);
-      letter-spacing: 0.05em;
-      line-height: 0.98;
+      color: var(--gold);
+      font-size: clamp(56px, 9vw, 84px);
+      line-height: 0.88;
+      letter-spacing: 0.04em;
       margin: 0;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
     }
 
-    .hero-actions {
-      margin-top: 56px;
+    .banner-subline {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #e6e7ec;
+    }
+
+    .banner-subline::before,
+    .banner-subline::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: rgba(224, 176, 59, 0.55);
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
     }
 
     .reserve-btn {
-      padding: 13px 24px;
-      border-radius: 11px;
+      padding: 13px 26px;
+      border-radius: 10px;
       border: none;
       background: var(--gold);
       color: #111;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
+      box-shadow: 0 6px 24px rgba(224, 176, 59, 0.25);
     }
 
     .reserve-btn:hover {
       filter: brightness(1.06);
     }
 
-    .pole-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #0e1014;
-      border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      color: #d6d9e2;
-    }
-
     .banner-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--border);
-      background: #0b0c0f;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #cfd2dc;
+      background: rgba(11, 12, 15, 0.92);
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .banner-strip {
         grid-template-columns: 1fr;
       }
     }
 
-    .banner-strip div {
-      padding: 10px 16px;
+    .strip-col {
+      padding: 16px 18px;
       text-align: center;
       border-right: 1px solid var(--border);
     }
 
-    .banner-strip div:last-child {
+    .strip-col:last-child {
       border-right: none;
     }
 
+    .strip-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .strip-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Cajón desplegable de reserva */
     .booking-drawer {
       display: none;
       max-width: 1160px;
@@ -318,7 +369,7 @@
     }
 
     .pick-card.selected {
-      background: linear-gradient(180deg, rgba(220, 169, 58, 0.11), rgba(22, 24, 30, 0.96));
+      background: linear-gradient(180deg, rgba(224, 176, 59, 0.11), rgba(22, 24, 30, 0.96));
       border-color: var(--gold-border);
     }
 
@@ -490,7 +541,7 @@
       font-weight: 700;
       color: var(--gold);
       background: var(--gold-soft);
-      border: 1px solid rgba(220, 169, 58, 0.35);
+      border: 1px solid rgba(224, 176, 59, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -636,11 +687,11 @@
       <div class="brand-wrap">
         <div class="lion-logo" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M18 22L14 12L24 17L32 9L40 17L50 12L46 22H18Z" fill="#dca93a"/>
-            <rect x="18" y="23.5" width="28" height="2.5" rx="1" fill="#dca93a"/>
-            <path d="M22 28C15 31 12 40 15 49C16.5 53 19 56 21 58C20.5 52 22 47 25 43C23.5 38 24.5 32 28 28H22Z" fill="#dca93a"/>
-            <path d="M29 28C26 33 26 40 29 45C27 49 27 54 29 58C30.5 53 31.5 48 33 44L29 28Z" fill="#dca93a"/>
-            <path d="M35 28C41 28 46 33 48 39L52 42L47 44C47 47 45.5 49.5 43 50.5L44 53.5L39.5 52C37.5 54 35.5 56 35 59C34.5 54 35.5 49 37 45C34 42 33 35 35 28Z" fill="#dca93a"/>
+            <path d="M18 22L14 12L24 17L32 9L40 17L50 12L46 22H18Z" fill="#e0b03b"/>
+            <rect x="18" y="23.5" width="28" height="2.5" rx="1" fill="#e0b03b"/>
+            <path d="M22 28C15 31 12 40 15 49C16.5 53 19 56 21 58C20.5 52 22 47 25 43C23.5 38 24.5 32 28 28H22Z" fill="#e0b03b"/>
+            <path d="M29 28C26 33 26 40 29 45C27 49 27 54 29 58C30.5 53 31.5 48 33 44L29 28Z" fill="#e0b03b"/>
+            <path d="M35 28C41 28 46 33 48 39L52 42L47 44C47 47 45.5 49.5 43 50.5L44 53.5L39.5 52C37.5 54 35.5 56 35 59C34.5 54 35.5 49 37 45C34 42 33 35 35 28Z" fill="#e0b03b"/>
             <circle cx="42.5" cy="36.5" r="1.4" fill="#0d0e11"/>
           </svg>
         </div>
@@ -653,25 +704,29 @@
 
   <div class="editorial-banner">
     <div class="banner-box">
-      <div class="banner-main">
-        <div class="hero-left">
-          <h1 class="banner-title">King of Kings Barbería</h1>
-          <div class="hero-actions">
-            <button type="button" id="open-booking-btn" class="reserve-btn">Reservar cita</button>
-          </div>
+      <div class="banner-center">
+        <div class="crest-frame">
+          <h1 class="banner-title">KING<br />OF<br />KINGS</h1>
+          <div class="banner-subline">BARBERÍA</div>
         </div>
-        <div class="pole-badge">
-          <div class="barber-pole" aria-hidden="true"></div>
-          <div>
-            <strong>Horario general</strong><br />
-            <span style="color: var(--muted);">Lunes a domingo • 12:00 a 18:00 (12 a 6 pm)</span>
-          </div>
+        <div class="hero-actions">
+          <button type="button" id="open-booking-btn" class="reserve-btn">RESERVAR CITA</button>
+          <div class="barber-pole" title="Barbería" aria-hidden="true"></div>
         </div>
       </div>
       <div class="banner-strip">
-        <div>Sin pagos en línea</div>
-        <div>Confirmación por WhatsApp</div>
-        <div>Horarios por barbero</div>
+        <div class="strip-col">
+          <div class="strip-label">Horario</div>
+          <div class="strip-val">Lunes a domingo • 12:00 a 18:00 (12 a 6 pm)</div>
+        </div>
+        <div class="strip-col">
+          <div class="strip-label">Confirmación</div>
+          <div class="strip-val">Directa por WhatsApp con tu barbero</div>
+        </div>
+        <div class="strip-col">
+          <div class="strip-label">Pago</div>
+          <div class="strip-val">Directamente en barbería</div>
+        </div>
       </div>
     </div>
   </div>
