@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>King of Kings | Barbería y Citas</title>
+  <title>King of Kings | Barbería</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -107,12 +107,6 @@
       border-radius: 6px;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
     /* Barber pole clásico de 3 colores */
     .barber-pole {
       width: 14px;
@@ -142,34 +136,23 @@
       100% { background-position: 0 34px; }
     }
 
-    .nav-pills {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: #0e0f12;
-      border: 1px solid var(--border);
-      padding: 4px;
-      border-radius: 12px;
-      flex-wrap: wrap;
-    }
-
-    .nav-pill {
+    .admin-btn {
       text-decoration: none;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 9px;
-    }
-
-    .nav-pill.active {
+      color: var(--text);
       background: #1b1c22;
-      color: var(--text);
       border: 1px solid rgba(220, 169, 58, 0.45);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .nav-pill:hover {
-      color: var(--text);
+    .admin-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     /* Banner editorial tipo portada */
@@ -197,22 +180,9 @@
       flex-wrap: wrap;
     }
 
-    .banner-kicker {
-      display: inline-block;
-      background: var(--gold);
-      color: #111;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-
     .banner-title {
       font-family: "Bebas Neue", "Cinzel", sans-serif;
-      font-size: clamp(34px, 6vw, 52px);
+      font-size: clamp(36px, 6vw, 54px);
       letter-spacing: 0.05em;
       line-height: 0.98;
       margin: 0 0 6px;
@@ -684,18 +654,13 @@
         <div>
           <div class="brand-title-row">
             <span class="brand-name">KING OF KINGS</span>
-            <span class="brand-tag">Estética & Barbería</span>
+            <span class="brand-tag">Barbería</span>
           </div>
-          <div class="brand-sub">Agenda dinámica • Horarios flexibles • Confirmación WhatsApp</div>
         </div>
-        <div class="barber-pole" title="Barbería tradicional" aria-hidden="true"></div>
+        <div class="barber-pole" title="Barbería" aria-hidden="true"></div>
       </div>
 
-      <nav class="nav-pills" aria-label="Navegación">
-        <a class="nav-pill active" href="./index.html">Vista Cliente</a>
-        <a class="nav-pill" href="./admin.html">Vista Barbero</a>
-        <a class="nav-pill" href="./admin.html">Admin Master (Charly)</a>
-      </nav>
+      <a class="admin-btn" href="./admin.html">Admin</a>
     </div>
   </header>
 
@@ -703,15 +668,14 @@
     <div class="banner-box">
       <div class="banner-main">
         <div>
-          <span class="banner-kicker">Tradición & Precisión</span>
           <h1 class="banner-title">King of Kings Barbería</h1>
           <p class="banner-sub">Selecciona tu barbero, revisa los horarios reales del día y confirma tu cita por WhatsApp.</p>
         </div>
         <div class="pole-badge">
           <div class="barber-pole" aria-hidden="true"></div>
           <div>
-            <strong>Sillas abiertas</strong><br />
-            <span style="color: var(--muted);">Rojo • Blanco • Azul</span>
+            <strong>Horario general</strong><br />
+            <span style="color: var(--muted);">Lunes a domingo • 12:00 a 18:00 (12 a 6 pm)</span>
           </div>
         </div>
       </div>
