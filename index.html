@@ -107,7 +107,6 @@
       border-radius: 6px;
     }
 
-    /* Barber pole clásico de 3 colores */
     .barber-pole {
       width: 14px;
       height: 44px;
@@ -155,7 +154,6 @@
       color: var(--gold);
     }
 
-    /* Banner editorial tipo portada */
     .editorial-banner {
       max-width: 1160px;
       margin: 20px auto 0;
@@ -331,26 +329,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 4px;
     }
 
     .pick-title {
       font-weight: 700;
       font-size: 15px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .badge-master {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(220, 169, 58, 0.35);
-      padding: 2px 7px;
-      border-radius: 999px;
     }
 
     .pick-status {
@@ -363,15 +346,10 @@
       font-weight: 700;
     }
 
-    .pick-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
     .pick-foot {
       font-size: 12px;
       color: #c5c8d4;
+      margin-top: 6px;
     }
 
     .service-row-top {
@@ -521,15 +499,9 @@
 
     .client-fields {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 10px;
       margin-bottom: 14px;
-    }
-
-    @media (max-width: 520px) {
-      .client-fields {
-        grid-template-columns: 1fr;
-      }
     }
 
     .field-label {
@@ -539,8 +511,25 @@
       margin-bottom: 4px;
     }
 
-    .client-fields input {
+    .client-fields input[type="text"] {
       width: 100%;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .phone-row select {
+      width: 96px;
+      flex-shrink: 0;
+      padding: 9px 8px;
+    }
+
+    .phone-row input {
+      flex: 1;
+      min-width: 0;
     }
 
     .summary-list {
@@ -620,16 +609,22 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
       margin-top: 8px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       background: var(--green);
       color: #fff;
       text-decoration: none;
       border-radius: 9px;
       font-weight: 700;
       font-size: 13px;
+    }
+
+    .wa-link svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
     }
 
     .hidden-selects {
@@ -701,10 +696,10 @@
       <section class="section-card">
         <p class="step-kicker">Paso 2</p>
         <div class="section-head">
-          <h2>Menú de cortes y servicios</h2>
+          <h2>Cortes y servicios</h2>
           <span class="section-hint">El cálculo de espacios libres depende de la duración del servicio</span>
         </div>
-        <div id="menu-list" class="cards-grid-2">Cargando menú...</div>
+        <div id="menu-list" class="cards-grid-2">Cargando servicios...</div>
       </section>
 
       <section class="section-card">
@@ -750,7 +745,13 @@
           </div>
           <div>
             <label class="field-label" for="client-phone">Tu WhatsApp</label>
-            <input id="client-phone" type="tel" placeholder="Ej. 526561234567" required />
+            <div class="phone-row">
+              <select id="country-code" aria-label="Código de país">
+                <option value="52" selected>+52</option>
+                <option value="1">+1</option>
+              </select>
+              <input id="client-phone" type="tel" placeholder="Ej. 6561234567" required />
+            </div>
           </div>
         </div>
 
