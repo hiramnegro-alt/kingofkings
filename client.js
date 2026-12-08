@@ -19,6 +19,7 @@ const selectedTimeInput = document.getElementById("selected-time");
 const bookingForm = document.getElementById("booking-form");
 const bookingResult = document.getElementById("booking-result");
 const clientNameInput = document.getElementById("client-name");
+const countryCodeSelect = document.getElementById("country-code");
 const clientPhoneInput = document.getElementById("client-phone");
 
 const sumClientEl = document.getElementById("sum-client");
@@ -38,6 +39,17 @@ const DAY_NAMES = {
   "6": "Sábado"
 };
 
+const MONTH_NAMES = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+];
+
+const WA_ICON_SVG = `
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.12-1.91-.12-.44-.14-1.01-.33-1.73-.65-3.04-1.31-5.03-4.37-5.18-4.57-.15-.2-1.24-1.65-1.24-3.15s.79-2.23 1.07-2.54c.28-.31.61-.39.81-.39.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.86 2.11.94 2.26.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.69 2.1 1.16 1.03 2.14 1.35 2.44 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.41-.25.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.36.08.13.08.76-.16 1.44z"/>
+  </svg>
+`;
+
 let barbers = [];
 let services = [];
 
@@ -54,6 +66,22 @@ function toHHMM(mins) {
 
 function cleanPhone(phone) {
   return String(phone || "").replace(/\D/g, "");
+}
+
+function formatFullPhone(rawPhone, code) {
+  const digits = cleanPhone(rawPhone);
+  if (!digits) return "";
+  if (code === "52" && digits.startsWith("52") && digits.length >= 12) return digits;
+  if (code === "1" && digits.startsWith("1") && digits.length >= 11) return digits;
+  return `${code}${digits}`;
+}
+
+function formatSpanishDate(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  const dayLabel = DAY_NAMES[String(dt.getDay())] || "";
+  const monthLabel = MONTH_NAMES[dt.getMonth()] || "";
+  return `${dayLabel.toLowerCase()} ${d} de ${monthLabel}`;
 }
 
 function getDayKeyFromDate(dateStr) {
@@ -85,16 +113,12 @@ function renderBarberCards() {
   barberCardsEl.innerHTML = barbers
     .map((b) => {
       const isSelected = b.id === barberSelect.value;
-      const masterBadge = b.role === "master" ? `<span class="badge-master">Admin Master</span>` : "";
-      const roleLabel = b.role === "master" ? "Admin Master" : "Barbero";
       return `
         <button type="button" class="pick-card ${isSelected ? "selected" : ""}" data-barber-id="${b.id}">
           <div class="pick-top">
-            <div class="pick-title">${b.name} ${masterBadge}</div>
+            <div class="pick-title">${b.name}</div>
             <span class="pick-status">${isSelected ? "• Elegido" : "Elegir"}</span>
           </div>
-          <div class="pick-sub">${roleLabel} • ${b.station || "Estación"}</div>
-          <div class="pick-foot">✂ ${b.specialty || "Cortes & Estilo"}</div>
         </button>
       `;
     })
@@ -279,7 +303,7 @@ bookingForm.addEventListener("submit", async (e) => {
   const barber = barbers.find((b) => b.id === barberSelect.value);
   const service = services.find((s) => s.id === serviceSelect.value);
   const clientName = clientNameInput.value.trim();
-  const clientPhone = cleanPhone(clientPhoneInput.value);
+  const clientPhone = formatFullPhone(clientPhoneInput.value, countryCodeSelect.value);
   const dateStr = dateInput.value;
   const startTime = selectedTimeInput.value;
 
@@ -307,15 +331,14 @@ bookingForm.addEventListener("submit", async (e) => {
     createdAt: new Date().toISOString()
   });
 
-  const msg = encodeURIComponent(
-    `Hola ${barber.name}, soy ${clientName} (${clientPhone}). Reservé ${service.name} el ${dateStr} a las ${startTime} en King of Kings.`
-  );
-  const waUrl = `https://wa.me/${cleanPhone(barber.whatsapp)}?text=${msg}`;
+  const fechaTexto = formatSpanishDate(dateStr);
+  const rawMessage = `Hola ${barber.name}, soy ${clientName}. Reservé para el ${fechaTexto} a las ${startTime}, me gustaría un ${service.name}`;
+  const waUrl = `https://wa.me/${cleanPhone(barber.whatsapp)}?text=${encodeURIComponent(rawMessage)}`;
 
   bookingResult.innerHTML = `
     <div class="wa-box">
-      <strong>Cita registrada para el ${dateStr} a las ${startTime}.</strong>
-      <a class="wa-link" href="${waUrl}" target="_blank" rel="noopener">Confirmar por WhatsApp a ${barber.name}</a>
+      <strong>Cita registrada para el ${fechaTexto} a las ${startTime}.</strong>
+      <a class="wa-link" href="${waUrl}" target="_blank" rel="noopener">${WA_ICON_SVG}Confirmar con ${barber.name}</a>
     </div>
   `;
 
