@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>King of Kings | Barbería y Citas</title>
+  <title>King of Kings | Estética & Barbería</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0c0e;
-      --surface: #151519;
-      --surface-2: #1d1d23;
-      --border: #2c2c35;
-      --gold: #e5b84b;
-      --gold-hover: #f0c75e;
-      --text: #f5f4f0;
-      --muted: #a3a1ab;
-      --wa: #1fa855;
+      --bg: #070708;
+      --panel: #111215;
+      --card: #16171b;
+      --card-hover: #1c1e24;
+      --border: #25272e;
+      --gold: #dca93a;
+      --gold-soft: rgba(220, 169, 58, 0.14);
+      --gold-border: rgba(220, 169, 58, 0.65);
+      --text: #f5f5f7;
+      --muted: #989ba6;
+      --green: #1ea653;
+      --green-soft: rgba(30, 166, 83, 0.14);
     }
 
     * {
@@ -25,334 +28,672 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", Arial, sans-serif;
       margin: 0;
-      padding: 0 0 48px;
+      padding: 0 0 56px;
       background:
-        radial-gradient(circle at top center, rgba(229, 184, 75, 0.12), transparent 45%),
+        radial-gradient(circle at 15% 0%, rgba(220, 169, 58, 0.08), transparent 40%),
         var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
     }
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(12, 12, 14, 0.9);
+      background: rgba(10, 11, 13, 0.92);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .topbar-inner {
-      max-width: 720px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 18px;
+      padding: 12px 20px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-wrap {
+      display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #e5b84b, #9c7218);
-      color: #111;
-      font-family: "Cinzel", serif;
-      font-weight: 800;
+    .lion-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #0d0e11;
+      border: 1px solid rgba(220, 169, 58, 0.35);
       display: grid;
       place-items: center;
-      font-size: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lion-logo svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand-name {
       font-family: "Cinzel", serif;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 17px;
-    }
-
-    .admin-link {
-      color: var(--gold);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border: 1px solid rgba(229, 184, 75, 0.35);
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .admin-link:hover {
-      background: rgba(229, 184, 75, 0.12);
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 24px 18px 0;
-    }
-
-    .hero {
-      background: linear-gradient(160deg, #1b1a20 0%, #121216 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 20px;
-      margin-bottom: 20px;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin: 0 0 6px;
-    }
-
-    .hero h1 {
-      font-family: "Cinzel", serif;
-      font-size: clamp(24px, 5vw, 34px);
-      margin: 0 0 8px;
-      line-height: 1.15;
-    }
-
-    .hero p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .barber-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      font-size: 18px;
+      letter-spacing: 0.06em;
       color: var(--text);
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
-
-    .card h2 {
-      font-family: "Cinzel", serif;
-      font-size: 19px;
-      margin: 0 0 14px;
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(220, 169, 58, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
-    .menu-item {
-      padding: 12px 4px;
-      border-bottom: 1px solid var(--border);
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-pills {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-size: 15px;
+      gap: 8px;
+      background: #0e0f12;
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
     }
 
-    .menu-item:last-child {
-      border-bottom: none;
-      padding-bottom: 4px;
+    .nav-pill {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .menu-item strong {
-      color: var(--gold);
-      font-size: 16px;
-      white-space: nowrap;
+    .nav-pill.active {
+      background: #1b1c22;
+      color: var(--text);
+      border: 1px solid rgba(220, 169, 58, 0.45);
     }
 
-    .form-grid {
+    .nav-pill:hover {
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 1160px;
+      margin: 22px auto 0;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+      gap: 20px;
+      align-items: start;
     }
 
-    @media (max-width: 560px) {
-      .form-grid {
+    @media (max-width: 920px) {
+      .page {
         grid-template-columns: 1fr;
       }
     }
 
-    label {
-      display: block;
-      margin-top: 12px;
-      margin-bottom: 5px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #dcdadf;
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
 
-    .form-grid label {
-      margin-top: 4px;
-    }
-
-    input, select, button {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
+    .section-card {
+      background: var(--panel);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
+      border-radius: 16px;
+      padding: 20px;
     }
 
-    input:focus, select:focus {
+    .step-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 4px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pick-card {
+      text-align: left;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pick-card:hover {
+      background: var(--card-hover);
+      border-color: #3a3d48;
+    }
+
+    .pick-card.selected {
+      background: linear-gradient(180deg, rgba(220, 169, 58, 0.11), rgba(22, 23, 27, 0.96));
+      border-color: var(--gold-border);
+    }
+
+    .pick-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pick-title {
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-master {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(220, 169, 58, 0.35);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .pick-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pick-card.selected .pick-status {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .pick-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pick-foot {
+      font-size: 12px;
+      color: #c5c8d4;
+    }
+
+    .service-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .service-price {
+      text-align: right;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .service-price span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .schedule-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .schedule-controls label {
+      font-size: 13px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"], input[type="tel"], input[type="date"] {
+      background: #0d0e11;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    select:focus, input:focus {
       outline: none;
       border-color: var(--gold);
     }
 
-    .slots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+    .blocks-strip {
+      background: #0d0e11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
       color: var(--muted);
-      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .blocks-strip strong {
+      color: var(--gold);
+    }
+
+    .block-chip {
+      background: #17181d;
+      border: 1px solid #2d3039;
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .slot-btn {
-      width: auto;
-      padding: 9px 14px;
-      background: var(--surface-2);
-      color: var(--text);
+      padding: 11px 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      font-weight: 600;
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
     }
 
     .slot-btn:hover {
-      border-color: var(--gold);
+      border-color: #454957;
     }
 
     .slot-btn.active {
       background: var(--gold);
       color: #111;
       border-color: var(--gold);
-      font-weight: 700;
     }
 
-    button[type="submit"] {
-      margin-top: 18px;
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 82px;
+    }
+
+    @media (max-width: 920px) {
+      .side-stack {
+        position: static;
+      }
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-top h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .pay-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(220, 169, 58, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .client-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .client-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .client-fields input {
+      width: 100%;
+    }
+
+    .summary-list {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .summary-row span:first-child {
+      color: var(--muted);
+    }
+
+    .summary-row strong {
+      text-align: right;
+    }
+
+    .summary-total {
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .summary-total span:first-child {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .summary-total strong {
+      font-size: 22px;
+      color: var(--gold);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 14px;
       padding: 13px 16px;
+      border: none;
+      border-radius: 11px;
       background: var(--gold);
       color: #111;
-      font-weight: 700;
-      font-size: 15px;
-      border: none;
+      font-weight: 800;
+      font-size: 14px;
       cursor: pointer;
     }
 
-    button[type="submit"]:hover {
-      background: var(--gold-hover);
+    .submit-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .side-note {
+      margin: 10px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .wa-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--green-soft);
+      border: 1px solid rgba(30, 166, 83, 0.45);
+      font-size: 12px;
     }
 
     .wa-link {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 11px 16px;
-      background: var(--wa);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--green);
       color: #fff;
       text-decoration: none;
-      border-radius: 10px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
     }
 
-    .note {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
+    .hidden-selects {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">KK</div>
-        <span class="brand-name">KING OF KINGS</span>
+      <div class="brand-wrap">
+        <div class="lion-logo" aria-hidden="true">
+          <!-- León con corona dorado -->
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 22L14 12L24 17L32 9L40 17L50 12L46 22H18Z" fill="#dca93a"/>
+            <rect x="18" y="23.5" width="28" height="2.5" rx="1" fill="#dca93a"/>
+            <path d="M22 28C15 31 12 40 15 49C16.5 53 19 56 21 58C20.5 52 22 47 25 43C23.5 38 24.5 32 28 28H22Z" fill="#dca93a"/>
+            <path d="M29 28C26 33 26 40 29 45C27 49 27 54 29 58C30.5 53 31.5 48 33 44L29 28Z" fill="#dca93a"/>
+            <path d="M35 28C41 28 46 33 48 39L52 42L47 44C47 47 45.5 49.5 43 50.5L44 53.5L39.5 52C37.5 54 35.5 56 35 59C34.5 54 35.5 49 37 45C34 42 33 35 35 28Z" fill="#dca93a"/>
+            <circle cx="42.5" cy="36.5" r="1.4" fill="#0d0e11"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">KING OF KINGS</span>
+            <span class="brand-tag">Estética & Barbería</span>
+          </div>
+          <div class="brand-sub">Agenda dinámica • Horarios flexibles • Confirmación WhatsApp</div>
+        </div>
       </div>
-      <a class="admin-link" href="./admin.html">Acceso Barberos / Admin</a>
+
+      <nav class="nav-pills" aria-label="Navegación">
+        <a class="nav-pill active" href="./index.html">Vista Cliente</a>
+        <a class="nav-pill" href="./admin.html">Vista Barbero</a>
+        <a class="nav-pill" href="./admin.html">Admin Master (Charly)</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <main class="container">
-    <section class="hero">
-      <p class="eyebrow">Barbería • Estilo y Precisión</p>
-      <h1>Reserva tu silla sin filas</h1>
-      <p>Elige tu corte, aparta tu horario disponible y confirma directo por WhatsApp con tu barbero. El pago se realiza directamente en la barbería.</p>
-      <div class="barber-pills">
-        <span class="pill">Charly</span>
-        <span class="pill">Brandon</span>
-        <span class="pill">Pelón</span>
-        <span class="pill">Alex</span>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Servicios y precios</h2>
-      <div id="menu-list">Cargando menú...</div>
-    </section>
-
-    <form id="booking-form" class="card">
-      <h2>Agenda tu cita</h2>
-
-      <div class="form-grid">
-        <div>
-          <label for="client-name">Tu nombre</label>
-          <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
+  <main class="page">
+    <div class="stack">
+      <section class="section-card">
+        <p class="step-kicker">Paso 1</p>
+        <div class="section-head">
+          <h2>Selecciona tu barbero</h2>
+          <span class="section-hint">Cada barbero maneja su propio horario y WhatsApp</span>
         </div>
-        <div>
-          <label for="client-phone">Tu WhatsApp (con código de país)</label>
-          <input id="client-phone" type="tel" placeholder="Ej. 526561234567" required />
+        <div id="barber-cards" class="cards-grid-2">Cargando barberos...</div>
+      </section>
+
+      <section class="section-card">
+        <p class="step-kicker">Paso 2</p>
+        <div class="section-head">
+          <h2>Menú de cortes y servicios</h2>
+          <span class="section-hint">El cálculo de espacios libres depende de la duración del servicio</span>
         </div>
-      </div>
+        <div id="menu-list" class="cards-grid-2">Cargando menú...</div>
+      </section>
 
-      <label for="barber-select">Elige tu barbero</label>
-      <select id="barber-select" required></select>
+      <section class="section-card">
+        <p class="step-kicker">Paso 3</p>
+        <div class="section-head">
+          <h2>Día y horarios disponibles</h2>
+          <div class="schedule-controls">
+            <label for="day-select">
+              Día:
+              <select id="day-select">
+                <option value="1">Lunes</option>
+                <option value="2">Martes</option>
+                <option value="3">Miércoles</option>
+                <option value="4">Jueves</option>
+                <option value="5">Viernes</option>
+                <option value="6">Sábado</option>
+                <option value="0">Domingo</option>
+              </select>
+            </label>
+            <input id="date-input" type="date" aria-label="Fecha exacta" />
+          </div>
+        </div>
 
-      <div class="form-grid">
-        <div>
-          <label for="service-select">Elige tu corte</label>
+        <div id="schedule-blocks-info" class="blocks-strip">
+          <span>Selecciona un barbero y día para ver sus bloques.</span>
+        </div>
+
+        <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
+      </section>
+    </div>
+
+    <aside class="side-stack">
+      <form id="booking-form" class="section-card">
+        <div class="summary-top">
+          <h2>Resumen de tu cita</h2>
+          <span class="pay-badge">Pago en barbería</span>
+        </div>
+
+        <div class="client-fields">
+          <div>
+            <label class="field-label" for="client-name">Tu nombre</label>
+            <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
+          </div>
+          <div>
+            <label class="field-label" for="client-phone">Tu WhatsApp</label>
+            <input id="client-phone" type="tel" placeholder="Ej. 526561234567" required />
+          </div>
+        </div>
+
+        <div class="hidden-selects">
+          <select id="barber-select" required></select>
           <select id="service-select" required></select>
+          <input id="selected-time" type="hidden" required />
         </div>
-        <div>
-          <label for="date-input">Elige el día</label>
-          <input id="date-input" type="date" required />
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <span>Cliente:</span>
+            <strong id="sum-client">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Barbero:</span>
+            <strong id="sum-barber">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Servicio:</span>
+            <strong id="sum-service">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Día y hora:</span>
+            <strong id="sum-datetime">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Duración:</span>
+            <strong id="sum-duration">—</strong>
+          </div>
+          <div class="summary-total">
+            <span>Monto en barbería:</span>
+            <strong id="sum-price">$0 MXN</strong>
+          </div>
         </div>
-      </div>
 
-      <label>Horarios disponibles</label>
-      <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
-      <input id="selected-time" type="hidden" required />
-
-      <button type="submit">Confirmar reserva</button>
-      <p class="note">Al reservar se generará el enlace de WhatsApp para avisar a tu barbero.</p>
-      <div id="booking-result"></div>
-    </form>
+        <button type="submit" class="submit-btn">Agendar Cita</button>
+        <p class="side-note">Al agendar podrás confirmar tu asistencia directamente por el WhatsApp del barbero.</p>
+        <div id="booking-result"></div>
+      </form>
+    </aside>
   </main>
 
   <script type="module" src="./client.js"></script>
