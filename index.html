@@ -30,9 +30,13 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      padding: 0 0 56px;
+      padding: 0 0 64px;
       background:
         radial-gradient(circle at 20% 0%, rgba(220, 169, 58, 0.08), transparent 42%),
         var(--bg);
@@ -56,7 +60,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .brand-wrap {
@@ -79,32 +82,6 @@
     .lion-logo svg {
       width: 38px;
       height: 38px;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand-name {
-      font-family: "Cinzel", serif;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.06em;
-    }
-
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(220, 169, 58, 0.35);
-      padding: 2px 8px;
-      border-radius: 6px;
     }
 
     .barber-pole {
@@ -162,7 +139,7 @@
 
     .banner-box {
       background:
-        linear-gradient(90deg, rgba(8, 8, 10, 0.94) 0%, rgba(17, 18, 22, 0.86) 55%, rgba(220, 169, 58, 0.14) 100%),
+        linear-gradient(90deg, rgba(8, 8, 10, 0.94) 0%, rgba(17, 18, 22, 0.88) 58%, rgba(220, 169, 58, 0.14) 100%),
         repeating-linear-gradient(90deg, #131419 0px, #131419 2px, #0d0e12 2px, #0d0e12 18px);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -170,27 +147,49 @@
     }
 
     .banner-main {
-      padding: 26px 24px;
+      padding: 40px 24px 44px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+      align-items: flex-end;
+      gap: 24px;
       flex-wrap: wrap;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
     .banner-title {
       font-family: "Bebas Neue", "Cinzel", sans-serif;
-      font-size: clamp(36px, 6vw, 54px);
+      font-size: clamp(40px, 7vw, 60px);
       letter-spacing: 0.05em;
       line-height: 0.98;
-      margin: 0 0 6px;
+      margin: 0;
     }
 
-    .banner-sub {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 540px;
+    .hero-actions {
+      margin-top: 56px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reserve-btn {
+      padding: 13px 24px;
+      border-radius: 11px;
+      border: none;
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .reserve-btn:hover {
+      filter: brightness(1.06);
     }
 
     .pole-badge {
@@ -233,10 +232,18 @@
       border-right: none;
     }
 
-    .page {
+    .booking-drawer {
+      display: none;
       max-width: 1160px;
-      margin: 20px auto 0;
+      margin: 22px auto 0;
       padding: 0 20px;
+    }
+
+    .booking-drawer.is-open {
+      display: block;
+    }
+
+    .page {
       display: grid;
       grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
       gap: 20px;
@@ -260,15 +267,6 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-    }
-
-    .step-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 0 0 4px;
     }
 
     .section-head {
@@ -646,12 +644,6 @@
             <circle cx="42.5" cy="36.5" r="1.4" fill="#0d0e11"/>
           </svg>
         </div>
-        <div>
-          <div class="brand-title-row">
-            <span class="brand-name">KING OF KINGS</span>
-            <span class="brand-tag">Barbería</span>
-          </div>
-        </div>
         <div class="barber-pole" title="Barbería" aria-hidden="true"></div>
       </div>
 
@@ -662,9 +654,11 @@
   <div class="editorial-banner">
     <div class="banner-box">
       <div class="banner-main">
-        <div>
+        <div class="hero-left">
           <h1 class="banner-title">King of Kings Barbería</h1>
-          <p class="banner-sub">Selecciona tu barbero, revisa los horarios reales del día y confirma tu cita por WhatsApp.</p>
+          <div class="hero-actions">
+            <button type="button" id="open-booking-btn" class="reserve-btn">Reservar cita</button>
+          </div>
         </div>
         <div class="pole-badge">
           <div class="barber-pole" aria-hidden="true"></div>
@@ -682,118 +676,117 @@
     </div>
   </div>
 
-  <main class="page">
-    <div class="stack">
-      <section class="section-card">
-        <p class="step-kicker">Paso 1</p>
-        <div class="section-head">
-          <h2>Selecciona tu barbero</h2>
-          <span class="section-hint">Cada barbero maneja su propio horario y WhatsApp</span>
-        </div>
-        <div id="barber-cards" class="cards-grid-2">Cargando barberos...</div>
-      </section>
-
-      <section class="section-card">
-        <p class="step-kicker">Paso 2</p>
-        <div class="section-head">
-          <h2>Cortes y servicios</h2>
-          <span class="section-hint">El cálculo de espacios libres depende de la duración del servicio</span>
-        </div>
-        <div id="menu-list" class="cards-grid-2">Cargando servicios...</div>
-      </section>
-
-      <section class="section-card">
-        <p class="step-kicker">Paso 3</p>
-        <div class="section-head">
-          <h2>Día y horarios disponibles</h2>
-          <div class="schedule-controls">
-            <label for="day-select">
-              Día:
-              <select id="day-select">
-                <option value="1">Lunes</option>
-                <option value="2">Martes</option>
-                <option value="3">Miércoles</option>
-                <option value="4">Jueves</option>
-                <option value="5">Viernes</option>
-                <option value="6">Sábado</option>
-                <option value="0">Domingo</option>
-              </select>
-            </label>
-            <input id="date-input" type="date" aria-label="Fecha exacta" />
+  <div id="booking-drawer" class="booking-drawer">
+    <main class="page">
+      <div class="stack">
+        <section class="section-card">
+          <div class="section-head">
+            <h2>Selecciona tu barbero</h2>
+            <span class="section-hint">Cada barbero maneja su propio horario y WhatsApp</span>
           </div>
-        </div>
+          <div id="barber-cards" class="cards-grid-2">Cargando barberos...</div>
+        </section>
 
-        <div id="schedule-blocks-info" class="blocks-strip">
-          <span>Selecciona un barbero y día para ver sus bloques.</span>
-        </div>
-
-        <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
-      </section>
-    </div>
-
-    <aside class="side-stack">
-      <form id="booking-form" class="section-card">
-        <div class="summary-top">
-          <h2>Resumen de tu cita</h2>
-          <span class="pay-badge">Pago en barbería</span>
-        </div>
-
-        <div class="client-fields">
-          <div>
-            <label class="field-label" for="client-name">Tu nombre</label>
-            <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
+        <section class="section-card">
+          <div class="section-head">
+            <h2>Cortes y servicios</h2>
+            <span class="section-hint">El cálculo de espacios libres depende de la duración del servicio</span>
           </div>
-          <div>
-            <label class="field-label" for="client-phone">Tu WhatsApp</label>
-            <div class="phone-row">
-              <select id="country-code" aria-label="Código de país">
-                <option value="52" selected>+52</option>
-                <option value="1">+1</option>
-              </select>
-              <input id="client-phone" type="tel" placeholder="Ej. 6561234567" required />
+          <div id="menu-list" class="cards-grid-2">Cargando servicios...</div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-head">
+            <h2>Día y horarios disponibles</h2>
+            <div class="schedule-controls">
+              <label for="day-select">
+                Día:
+                <select id="day-select">
+                  <option value="1">Lunes</option>
+                  <option value="2">Martes</option>
+                  <option value="3">Miércoles</option>
+                  <option value="4">Jueves</option>
+                  <option value="5">Viernes</option>
+                  <option value="6">Sábado</option>
+                  <option value="0">Domingo</option>
+                </select>
+              </label>
+              <input id="date-input" type="date" aria-label="Fecha exacta" />
             </div>
           </div>
-        </div>
 
-        <div class="hidden-selects">
-          <select id="barber-select" required></select>
-          <select id="service-select" required></select>
-          <input id="selected-time" type="hidden" required />
-        </div>
+          <div id="schedule-blocks-info" class="blocks-strip">
+            <span>Selecciona un barbero y día para ver sus bloques.</span>
+          </div>
 
-        <div class="summary-list">
-          <div class="summary-row">
-            <span>Cliente:</span>
-            <strong id="sum-client">—</strong>
-          </div>
-          <div class="summary-row">
-            <span>Barbero:</span>
-            <strong id="sum-barber">—</strong>
-          </div>
-          <div class="summary-row">
-            <span>Servicio:</span>
-            <strong id="sum-service">—</strong>
-          </div>
-          <div class="summary-row">
-            <span>Día y hora:</span>
-            <strong id="sum-datetime">—</strong>
-          </div>
-          <div class="summary-row">
-            <span>Duración:</span>
-            <strong id="sum-duration">—</strong>
-          </div>
-          <div class="summary-total">
-            <span>Monto en barbería:</span>
-            <strong id="sum-price">$0 MXN</strong>
-          </div>
-        </div>
+          <div id="slots-container" class="slots">Selecciona barbero, corte y fecha.</div>
+        </section>
+      </div>
 
-        <button type="submit" class="submit-btn">Agendar Cita</button>
-        <p class="side-note">Al agendar podrás confirmar tu asistencia directamente por el WhatsApp del barbero.</p>
-        <div id="booking-result"></div>
-      </form>
-    </aside>
-  </main>
+      <aside class="side-stack">
+        <form id="booking-form" class="section-card">
+          <div class="summary-top">
+            <h2>Resumen de tu cita</h2>
+            <span class="pay-badge">Pago en barbería</span>
+          </div>
+
+          <div class="client-fields">
+            <div>
+              <label class="field-label" for="client-name">Tu nombre</label>
+              <input id="client-name" type="text" placeholder="Ej. Luis Pérez" required />
+            </div>
+            <div>
+              <label class="field-label" for="client-phone">Tu WhatsApp</label>
+              <div class="phone-row">
+                <select id="country-code" aria-label="Código de país">
+                  <option value="52" selected>+52</option>
+                  <option value="1">+1</option>
+                </select>
+                <input id="client-phone" type="tel" placeholder="Ej. 6561234567" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden-selects">
+            <select id="barber-select" required></select>
+            <select id="service-select" required></select>
+            <input id="selected-time" type="hidden" required />
+          </div>
+
+          <div class="summary-list">
+            <div class="summary-row">
+              <span>Cliente:</span>
+              <strong id="sum-client">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Barbero:</span>
+              <strong id="sum-barber">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Servicio:</span>
+              <strong id="sum-service">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Día y hora:</span>
+              <strong id="sum-datetime">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Duración:</span>
+              <strong id="sum-duration">—</strong>
+            </div>
+            <div class="summary-total">
+              <span>Monto en barbería:</span>
+              <strong id="sum-price">$0 MXN</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Agendar Cita</button>
+          <p class="side-note">Al agendar podrás confirmar tu asistencia directamente por el WhatsApp del barbero.</p>
+          <div id="booking-result"></div>
+        </form>
+      </aside>
+    </main>
+  </div>
 
   <script type="module" src="./client.js"></script>
 </body>
