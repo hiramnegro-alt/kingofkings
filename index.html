@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>King of Kings | Estética & Barbería</title>
+  <title>King of Kings | Barbería y Citas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070708;
-      --panel: #111215;
-      --card: #16171b;
-      --card-hover: #1c1e24;
-      --border: #25272e;
+      --bg: #08080a;
+      --panel: #111216;
+      --card: #16181e;
+      --card-hover: #1d2028;
+      --border: #262932;
       --gold: #dca93a;
       --gold-soft: rgba(220, 169, 58, 0.14);
       --gold-border: rgba(220, 169, 58, 0.65);
@@ -21,6 +21,9 @@
       --muted: #989ba6;
       --green: #1ea653;
       --green-soft: rgba(30, 166, 83, 0.14);
+      --pole-red: #c82829;
+      --pole-white: #f4f4f6;
+      --pole-blue: #1d5fa7;
     }
 
     * {
@@ -31,7 +34,7 @@
       margin: 0;
       padding: 0 0 56px;
       background:
-        radial-gradient(circle at 15% 0%, rgba(220, 169, 58, 0.08), transparent 40%),
+        radial-gradient(circle at 20% 0%, rgba(220, 169, 58, 0.08), transparent 42%),
         var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", Arial, sans-serif;
@@ -39,8 +42,7 @@
 
     .topbar {
       border-bottom: 1px solid var(--border);
-      background: rgba(10, 11, 13, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(9, 10, 13, 0.94);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -71,7 +73,6 @@
       border: 1px solid rgba(220, 169, 58, 0.35);
       display: grid;
       place-items: center;
-      overflow: hidden;
       flex-shrink: 0;
     }
 
@@ -92,7 +93,6 @@
       font-weight: 800;
       font-size: 18px;
       letter-spacing: 0.06em;
-      color: var(--text);
     }
 
     .brand-tag {
@@ -113,6 +113,35 @@
       margin-top: 2px;
     }
 
+    /* Barber pole clásico de 3 colores */
+    .barber-pole {
+      width: 14px;
+      height: 44px;
+      border-radius: 999px;
+      border: 2px solid #3a3e4a;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--pole-red) 0px,
+        var(--pole-red) 6px,
+        var(--pole-white) 6px,
+        var(--pole-white) 12px,
+        var(--pole-blue) 12px,
+        var(--pole-blue) 18px,
+        var(--pole-white) 18px,
+        var(--pole-white) 24px
+      );
+      background-size: 34px 34px;
+      animation: poleScroll 2.4s linear infinite;
+    }
+
+    @keyframes poleScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 34px; }
+    }
+
     .nav-pills {
       display: flex;
       align-items: center;
@@ -131,9 +160,6 @@
       font-weight: 600;
       padding: 7px 12px;
       border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .nav-pill.active {
@@ -146,9 +172,102 @@
       color: var(--text);
     }
 
+    /* Banner editorial tipo portada */
+    .editorial-banner {
+      max-width: 1160px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+
+    .banner-box {
+      background:
+        linear-gradient(90deg, rgba(8, 8, 10, 0.94) 0%, rgba(17, 18, 22, 0.86) 55%, rgba(220, 169, 58, 0.14) 100%),
+        repeating-linear-gradient(90deg, #131419 0px, #131419 2px, #0d0e12 2px, #0d0e12 18px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .banner-main {
+      padding: 26px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .banner-kicker {
+      display: inline-block;
+      background: var(--gold);
+      color: #111;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .banner-title {
+      font-family: "Bebas Neue", "Cinzel", sans-serif;
+      font-size: clamp(34px, 6vw, 52px);
+      letter-spacing: 0.05em;
+      line-height: 0.98;
+      margin: 0 0 6px;
+    }
+
+    .banner-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 540px;
+    }
+
+    .pole-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #0e1014;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #d6d9e2;
+    }
+
+    .banner-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      background: #0b0c0f;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cfd2dc;
+    }
+
+    @media (max-width: 680px) {
+      .banner-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .banner-strip div {
+      padding: 10px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .banner-strip div:last-child {
+      border-right: none;
+    }
+
     .page {
       max-width: 1160px;
-      margin: 22px auto 0;
+      margin: 20px auto 0;
       padding: 0 20px;
       display: grid;
       grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
@@ -225,7 +344,6 @@
       padding: 14px 16px;
       color: var(--text);
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .pick-card:hover {
@@ -234,7 +352,7 @@
     }
 
     .pick-card.selected {
-      background: linear-gradient(180deg, rgba(220, 169, 58, 0.11), rgba(22, 23, 27, 0.96));
+      background: linear-gradient(180deg, rgba(220, 169, 58, 0.11), rgba(22, 24, 30, 0.96));
       border-color: var(--gold-border);
     }
 
@@ -388,10 +506,6 @@
       cursor: pointer;
     }
 
-    .slot-btn:hover {
-      border-color: #454957;
-    }
-
     .slot-btn.active {
       background: var(--gold);
       color: #111;
@@ -515,10 +629,6 @@
       cursor: pointer;
     }
 
-    .submit-btn:hover {
-      filter: brightness(1.06);
-    }
-
     .side-note {
       margin: 10px 0 0;
       font-size: 11px;
@@ -562,7 +672,6 @@
     <div class="topbar-inner">
       <div class="brand-wrap">
         <div class="lion-logo" aria-hidden="true">
-          <!-- León con corona dorado -->
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M18 22L14 12L24 17L32 9L40 17L50 12L46 22H18Z" fill="#dca93a"/>
             <rect x="18" y="23.5" width="28" height="2.5" rx="1" fill="#dca93a"/>
@@ -579,6 +688,7 @@
           </div>
           <div class="brand-sub">Agenda dinámica • Horarios flexibles • Confirmación WhatsApp</div>
         </div>
+        <div class="barber-pole" title="Barbería tradicional" aria-hidden="true"></div>
       </div>
 
       <nav class="nav-pills" aria-label="Navegación">
@@ -588,6 +698,30 @@
       </nav>
     </div>
   </header>
+
+  <div class="editorial-banner">
+    <div class="banner-box">
+      <div class="banner-main">
+        <div>
+          <span class="banner-kicker">Tradición & Precisión</span>
+          <h1 class="banner-title">King of Kings Barbería</h1>
+          <p class="banner-sub">Selecciona tu barbero, revisa los horarios reales del día y confirma tu cita por WhatsApp.</p>
+        </div>
+        <div class="pole-badge">
+          <div class="barber-pole" aria-hidden="true"></div>
+          <div>
+            <strong>Sillas abiertas</strong><br />
+            <span style="color: var(--muted);">Rojo • Blanco • Azul</span>
+          </div>
+        </div>
+      </div>
+      <div class="banner-strip">
+        <div>Sin pagos en línea</div>
+        <div>Confirmación por WhatsApp</div>
+        <div>Horarios por barbero</div>
+      </div>
+    </div>
+  </div>
 
   <main class="page">
     <div class="stack">
